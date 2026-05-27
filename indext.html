@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ចុះឈ្មោះវគ្គសិក្សា Mini App Development</title>
+    
+    <!-- Google Fonts: Kantumruy Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .skill-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-blue-800 mb-2">ចុះឈ្មោះចូលរៀនវគ្គ "Mini App Development"</h1>
+            <p class="text-gray-600">សូមបំពេញព័ត៌មាន និងវាយតម្លៃកម្រិតជំនាញរបស់អ្នក (១ ដល់ ៥)</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Registration Form Card -->
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2">ទម្រង់បែបបទចុះឈ្មោះ</h2>
+                <form id="registrationForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">ឈ្មោះពេញ</label>
+                        <input type="text" id="full_name" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">លេខទូរស័ព្ទ / Telegram</label>
+                        <input type="text" id="phone" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div class="mt-6">
+                        <h3 class="font-medium text-gray-800 mb-2">វាយតម្លៃជំនាញមូលដ្ឋាន (១=ខ្សោយបំផុត, ៥=ខ្លាំងបំផុត)</h3>
+                        
+                        <div id="skillsContainer" class="space-y-1">
+                            <!-- Skill Items -->
+                            <div class="skill-grid">
+                                <span>ចំណេះដឹងកុំព្យូទ័រ និង CLI</span>
+                                <input type="number" id="skill_cli" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                            <div class="skill-grid">
+                                <span>GitHub (Version Control)</span>
+                                <input type="number" id="skill_github" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                            <div class="skill-grid">
+                                <span>Vercel / Hosting</span>
+                                <input type="number" id="skill_vercel" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                            <div class="skill-grid">
+                                <span>ChatGPT</span>
+                                <input type="number" id="skill_chatgpt" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                            <div class="skill-grid">
+                                <span>Gemini AI</span>
+                                <input type="number" id="skill_gemini" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                            <div class="skill-grid">
+                                <span>Claude AI</span>
+                                <input type="number" id="skill_claude" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                            <div class="skill-grid">
+                                <span>មូលដ្ឋានគ្រឹះ JavaScript</span>
+                                <input type="number" id="skill_js" min="1" max="5" value="1" class="w-16 p-1 border rounded text-center">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 font-bold">
+                        បញ្ជូនទិន្នន័យ
+                    </button>
+                </form>
+            </div>
+
+            <!-- Analytics Dashboard Card -->
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2">តារាងស្ថិតិកម្រិតជំនាញមធ្យម</h2>
+                <div class="relative h-64 md:h-full">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+                <div class="mt-4 text-center">
+                    <button onclick="fetchAndRenderData()" class="text-sm text-blue-500 hover:underline">ធ្វើបច្ចុប្បន្នភាពទិន្នន័យ (Refresh)</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CONFIGURATION
+         * Replace these with your actual Supabase Project URL and Anon Key
+         */
+        const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+        const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+        const TABLE_NAME = 'students';
+
+        // Headers for Supabase REST API
+        const getHeaders = () => ({
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal' // Tells Supabase not to return the inserted object to save bandwidth
+        });
+
+        let myChart = null;
+
+        // --- 1. SUBMIT DATA TO SUPABASE ---
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = 'កំពុងបញ្ជូន...';
+
+            const formData = {
+                full_name: document.getElementById('full_name').value,
+                phone: document.getElementById('phone').value,
+                skill_cli: parseInt(document.getElementById('skill_cli').value),
+                skill_github: parseInt(document.getElementById('skill_github').value),
+                skill_vercel: parseInt(document.getElementById('skill_vercel').value),
+                skill_chatgpt: parseInt(document.getElementById('skill_chatgpt').value),
+                skill_gemini: parseInt(document.getElementById('skill_gemini').value),
+                skill_claude: parseInt(document.getElementById('skill_claude').value),
+                skill_js: parseInt(document.getElementById('skill_js').value)
+            };
+
+            try {
+                // Using Fetch API to POST data
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert('ការចុះឈ្មោះបានជោគជ័យ!');
+                    document.getElementById('registrationForm').reset();
+                    fetchAndRenderData(); // Refresh chart
+                } else {
+                    throw new Error('Failed to save data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('មានបញ្ហាក្នុងការបញ្ជូនទិន្នន័យ។ សូមពិនិត្យមើល Console។');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'បញ្ជូនទិន្នន័យ';
+            }
+        });
+
+        // --- 2. FETCH DATA & CALCULATE AVERAGES ---
+        async function fetchAndRenderData() {
+            try {
+                // Using Fetch API to GET data
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*`, {
+                    method: 'GET',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.length === 0) return;
+
+                // Calculate averages
+                const skills = ['skill_cli', 'skill_github', 'skill_vercel', 'skill_chatgpt', 'skill_gemini', 'skill_claude', 'skill_js'];
+                const averages = skills.map(skill => {
+                    const sum = data.reduce((acc, curr) => acc + (curr[skill] || 0), 0);
+                    return (sum / data.length).toFixed(2);
+                });
+
+                renderChart(averages);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+
+        // --- 3. RENDER CHART.JS ---
+        function renderChart(averageData) {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            
+            const labels = [
+                'Computer/CLI', 
+                'GitHub', 
+                'Vercel', 
+                'ChatGPT', 
+                'Gemini', 
+                'Claude', 
+                'JavaScript'
+            ];
+
+            // If chart exists, destroy it before creating a new one to avoid overlapping
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'កម្រិតជំនាញមធ្យម',
+                        data: averageData,
+                        backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: { stepSize: 1 }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { font: { family: 'Kantumruy Pro' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initial load
+        fetchAndRenderData();
+    </script>
+</body>
+</html>
